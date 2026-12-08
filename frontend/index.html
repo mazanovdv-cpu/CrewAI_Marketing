@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing Crew</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Контент-план</p>
+      <h1>Marketing Crew</h1>
+    </div>
+    <button id="reset" type="button">Очистить диалог</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat-panel" aria-label="Чат">
+      <header class="panel-head">
+        <h2>Чат</h2>
+        <p>Задача или правка обычным сообщением</p>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="composer">
+        <label class="sr" for="draft">Сообщение</label>
+        <textarea id="draft" rows="3" placeholder="Разработай план на неделю про АЗС"></textarea>
+        <button id="send" type="submit">Отправить</button>
+      </form>
+    </section>
+
+    <section class="panel logs-panel" aria-label="Ход работы">
+      <header class="panel-head">
+        <h2>Ход работы</h2>
+        <p id="status">Ждёт задачу</p>
+      </header>
+      <ol id="logs"></ol>
+    </section>
+
+    <section class="panel result-panel" aria-label="Результат">
+      <header class="panel-head">
+        <div>
+          <h2>Результат</h2>
+          <p>Актуальный план и тексты постов</p>
+        </div>
+        <button id="save" type="button" disabled>Сохранить</button>
+      </header>
+      <div id="result" class="result empty">Пока пусто. План появится здесь после ответа команды.</div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

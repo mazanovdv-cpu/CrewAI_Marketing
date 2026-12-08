@@ -1,0 +1,230 @@
+:root {
+  color-scheme: light;
+  --paper: #f3efe4;
+  --ink: #1d1a16;
+  --muted: #6d6458;
+  --line: #ddd4c4;
+  --panel: #fffdf8;
+  --accent: #0f5c4c;
+  --accent-ink: #f4fff9;
+  --user: #e7f2ee;
+  --log: #221f1b;
+  --log-ink: #f6f1e6;
+  --warn: #8c3a2f;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(15, 92, 76, 0.08), transparent 220px),
+    var(--paper);
+  color: var(--ink);
+}
+
+button, textarea {
+  font: inherit;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  padding: 28px 32px 8px;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--accent);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+h1, h2 { font-weight: 600; }
+
+h1 {
+  margin: 4px 0 0;
+  font-size: 40px;
+  letter-spacing: -0.03em;
+}
+
+.top button,
+#send {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.top button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  grid-template-areas:
+    "chat logs"
+    "result result";
+  gap: 16px;
+  padding: 16px 32px 32px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  min-height: 0;
+}
+
+.chat-panel { grid-area: chat; display: flex; flex-direction: column; min-height: 520px; }
+.logs-panel { grid-area: logs; background: var(--log); color: var(--log-ink); }
+.result-panel { grid-area: result; }
+.result-panel .panel-head { align-items: center; }
+.result-panel .panel-head p { margin-top: 2px; }
+
+#save {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 16px 18px 0;
+}
+
+.panel-head h2 { margin: 0; font-size: 22px; }
+.panel-head p { margin: 0; color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 14px; }
+.logs-panel .panel-head p { color: #c8bfb0; }
+
+.messages {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+  background: #f6f1e7;
+  border: 1px solid var(--line);
+}
+
+#composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 0 18px 18px;
+  align-items: end;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 12px;
+  color: var(--ink);
+}
+
+#logs {
+  list-style: none;
+  margin: 0;
+  padding: 12px 18px 18px;
+  max-height: 460px;
+  overflow: auto;
+  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#logs li { margin: 0 0 8px; }
+#logs time { color: #9d9486; margin-right: 8px; }
+#logs .error { color: #ffb4a8; }
+
+.result {
+  padding: 8px 22px 22px;
+  line-height: 1.5;
+  overflow: auto;
+}
+
+.result.empty { color: var(--muted); }
+
+.result table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+
+.result th, .result td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.result th { color: var(--accent); font-weight: 600; }
+.result h3 { margin: 18px 0 8px; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 900px) {
+  .top, .layout { padding-left: 16px; padding-right: 16px; }
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "chat"
+      "logs"
+      "result";
+  }
+  h1 { font-size: 32px; }
+}
